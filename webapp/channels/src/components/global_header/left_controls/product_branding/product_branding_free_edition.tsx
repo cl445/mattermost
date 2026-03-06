@@ -17,7 +17,7 @@ const ProductBrandingFreeEdition = (): JSX.Element => {
     if (license?.SkuShortName === LicenseSkus.Entry) {
         badgeText = 'ENTRY EDITION';
     } else if (license?.IsLicensed === 'false') {
-        badgeText = 'TEAM EDITION';
+        badgeText = 'AKATOR EDITION';
     }
 
     return (
