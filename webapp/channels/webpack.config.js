@@ -446,6 +446,11 @@ if (DEV) {
     // lose frames or grow in size when re-encoded by sharp.
     config.optimization = {
         ...config.optimization,
+
+        // Leave root.html to HtmlWebpackPlugin's own minifier. webpack's built-in HTML
+        // minifier also drops attribute quotes, and the server's subpath rewrite
+        // (server/channels/utils/subpath.go) only finds the quoted CSP meta tag.
+        minimize: {html: false},
         minimizer: [
             '...',
             new ImageMinimizerPlugin({
